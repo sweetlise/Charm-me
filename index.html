@@ -1,76 +1,335 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Charm Me Charm You – Auction Heaven</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <title>Charm Me Charm You – Auction Heaven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --dark: #28323a;
+      --accent: #c22525;
+      --accent-soft: #f7e4e4;
+      --gold: #f3d28c;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #28323a, #405362);
+      color: var(--gold);
+      padding: 24px 16px 18px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #ffeac1;
+      font-style: italic;
+    }
+
+    .subline {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #f6f6f6;
+    }
+
+    .hero {
+      padding: 16px;
+      text-align: center;
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at top, #ffe6e6, #d4e4f4);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e4d5c0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #28323a;
+    }
+
+    .hero-banner p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .hero-banner .note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .buttons {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .buttons a {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .buttons a.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .buttons a:active {
+      transform: scale(0.97);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      padding: 0 12px 24px;
+    }
+
+    section {
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #d7c4a6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: var(--dark);
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .auction-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .auction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .auction-card {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #e2bcbc;
+    }
+
+    .auction-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: var(--dark);
+    }
+
+    .auction-card p {
+      margin: 2px 0;
+      font-size: 12px;
+      color: #333;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e3cbbb;
+      margin-top: 4px;
+    }
+
+    .cta-mini {
+      margin-top: 6px;
+      font-size: 11px;
+      font-style: italic;
+    }
+
+    .email-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .email-link::after {
+      content: " ✉️";
+      font-size: 12px;
+    }
+
+    footer {
+      background: #28323a;
+      color: #fce8c6;
+      text-align: center;
+      padding: 14px 10px 18px;
+      font-size: 12px;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+  </style>
 </head>
 <body>
+
 <header>
-  <img src="banner.png" alt="Banner" class="banner">
   <h1>Charm Me Charm You – Auction Heaven</h1>
-  <p class="motto">If you give, you get. If ya wanna be happy, smile. If you want others to be happy, smile to them.</p>
+  <p>If you give, you get. If ya wanna be happy, smile.</p>
+  <p class="subline">Christmas · Sea Glass · Driftwood · One-of-a-kind treasures</p>
 </header>
 
-<nav>
-  <a href="#tiers">Tiers</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#artisans">Artisans</a>
-  <a href="#rules">Rules</a>
-  <a href="#signin">Sign In</a>
-</nav>
+<div class="hero">
+  <div class="hero-banner">
+    <h2>Welcome to the Holiday Auction Lounge</h2>
+    <p>Come in, look around, place a bid, or send in something magical to sell.</p>
+    <p class="note"><b>No accounts, no logins.</b> You email your bids and items straight to the auction host.</p>
 
-<section id="tiers">
-<h2>🎄 Christmas & Winter Special</h2>
-<div class="tier">
-  <h3>Tier 1 – $1–$200</h3>
-  <p>Minimum starting bid: $20</p>
-  <p>Entry fee: $10</p>
+    <div class="buttons">
+      <a href="#auctions">VIEW AUCTIONS</a>
+      <a href="#bid" class="secondary">PLACE A BID</a>
+      <a href="#sell" class="secondary">SELL AN ITEM</a>
+    </div>
+  </div>
 </div>
-<div class="tier">
-  <h3>Tier 2 – $200–$500</h3>
-  <p>Minimum starting bid: $50</p>
-  <p>Entry fee: $20</p>
-</div>
-<div class="tier">
-  <h3>Tier 3 – $500 to infinity</h3>
-  <p>Minimum starting bid: $100</p>
-  <p>Entry fee: $50</p>
-</div>
-<a class="btn" href="#gallery">🔴 BID NOW</a>
-</section>
 
-<section id="gallery">
-<h2>🖼 Auction Gallery</h2>
-<p>Example items appear here…</p>
-<a class="btn" href="#signin">🔴 ENTER AUCTION</a>
-</section>
+<main>
 
-<section id="artisans">
-<h2>🎨 Artisan Corner</h2>
-<p>A warm space for handmade creators.</p>
-</section>
+  <!-- AUCTIONS LIST -->
+  <section id="auctions">
+    <h2>Current Christmas & Winter Auctions 🎄</h2>
+    <p class="small-text">
+      These are sample items. You can change the names, descriptions, and bids anytime.
+      When someone wants to bid, they’ll use the “Place a Bid” section below and email you.
+    </p>
 
-<section id="rules">
-<h2>📜 Rules</h2>
-<ul>
-<li>Honest tier selection based on item value.</li>
-<li>Minimum starting bids enforced.</li>
-<li>Buyer pays seller directly.</li>
-<li>Sellers choose shipping.</li>
-<li>No bullying or dishonesty.</li>
-</ul>
-</section>
+    <div class="auction-grid">
+      <div class="auction-card">
+        <h3>Sea Glass Angel Ornament</h3>
+        <p><b>Starting Bid:</b> $25</p>
+        <p><b>Current Bid:</b> $40</p>
+        <p class="small-text">Soft white and teal sea glass wired into an angel, with a driftwood halo.</p>
+        <span class="tag">Lot #001 · Ends: Dec 20</span>
+        <p class="cta-mini">To bid on this item, mention “Lot #001 – Sea Glass Angel” in your email.</p>
+      </div>
 
-<section id="signin">
-<h2>🔐 Sign In</h2>
-<p>Demo sign‑in placeholder.</p>
-</section>
+      <div class="auction-card">
+        <h3>Driftwood Christmas Village Scene</h3>
+        <p><b>Starting Bid:</b> $60</p>
+        <p><b>Current Bid:</b> $80</p>
+        <p class="small-text">Mini houses, sea glass windows, and snowy paint details on real ocean driftwood.</p>
+        <span class="tag">Lot #002 · Ends: Dec 22</span>
+        <p class="cta-mini">To bid on this item, mention “Lot #002 – Driftwood Village”.</p>
+      </div>
+
+      <div class="auction-card">
+        <h3>Vintage Pocket Watch Snowflake</h3>
+        <p><b>Starting Bid:</b> $40</p>
+        <p><b>Current Bid:</b> $55</p>
+        <p class="small-text">Old pocket watch pieces and clear glue-lace look like an icy snowflake in the tree lights.</p>
+        <span class="tag">Lot #003 · Ends: Dec 23</span>
+        <p class="cta-mini">To bid on this item, mention “Lot #003 – Pocket Watch Snowflake”.</p>
+      </div>
+
+      <div class="auction-card">
+        <h3>Painter’s Palette Sea Glass Star</h3>
+        <p><b>Starting Bid:</b> $30</p>
+        <p><b>Current Bid:</b> $45</p>
+        <p class="small-text">Five-point star with tiny “paint blobs” of colored sea glass on a clear glue base.</p>
+        <span class="tag">Lot #004 · Ends: Dec 24</span>
+        <p class="cta-mini">To bid on this item, mention “Lot #004 – Palette Star”.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACE A BID -->
+  <section id="bid">
+    <h2>Place a Bid 💌</h2>
+    <p class="small-text">
+      When you’re ready to bid, click the email button below. Your email app will open with a little template.
+      Just fill in the details and send it. The auction host will reply with confirmation.
+    </p>
+
+    <a
+      class="email-link"
+      href="mailto:charmmeauction@gmail.com?subject=Bid%20for%20Charm%20Me%20Auction&body=Item%20Name%20%28Lot%20Number%29%3A%0ABid%20Amount%20%28CAD%29%3A%0AFull%20Name%3A%0APhone%20or%20Email%20Contact%3A%0AExtra%20Notes%3A%0A">
+      CLICK HERE TO EMAIL YOUR BID
+    </a>
+
+    <p class="small-text" style="margin-top:10px;">
+      Tip: In the “Item Name (Lot Number)” line, write something like:<br>
+      <b>“Lot #001 – Sea Glass Angel Ornament”</b><br><br>
+      You can change the minimum starting bid and current bid amounts in the auction list above anytime by editing this page.
+    </p>
+  </section>
+
+  <!-- SELL AN ITEM -->
+  <section id="sell">
+    <h2>Sell an Item 🌟</h2>
+    <p class="small-text">
+      Want to put something in the auction? A painting, sea glass piece, vintage treasure, or something handmade?
+      Use the button below to email your item details to the auction host.
+    </p>
+
+    <a
+      class="email-link"
+      href="mailto:charmmeauction@gmail.com?subject=New%20Item%20for%20Charm%20Me%20Auction&body=Your%20Name%3A%0AItem%20Title%3A%0ADescription%3A%0ASuggested%20Starting%20Bid%20%28CAD%29%3A%0ACountry%2FCity%20for%20Shipping%3A%0APhotos%3A%20Attach%20pictures%20to%20this%20email.%0AExtra%20Notes%3A%0A">
+      CLICK HERE TO EMAIL AN ITEM TO SELL
+    </a>
+
+    <p class="small-text" style="margin-top:10px;">
+      When people send items, you can choose what to accept, set the starting bid, and then add that item to the auction list above.
+      You stay in control of what appears on your page.
+    </p>
+  </section>
+
+</main>
 
 <footer>
-  © 2025 Charm Me Charm You – Auction Heaven
+  <p>© 2025 Charm Me Charm You – Auction Heaven</p>
+  <p>All bids and seller requests handled personally at <b>charmmeauction@gmail.com</b></p>
 </footer>
 
 </body>
